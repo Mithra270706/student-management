@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🎓 StudentHub</h2>
+    <p class="menu-title">MAIN MENU</p>
+    <a href="#dashboard">📊 Dashboard</a>
+    <a href="#students">👨‍🎓 Students</a>
+    <a href="#addStudent">➕ Add Student</a>
+    <a href="#about">ℹ️ About</a>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Student Dashboard</h1>
+            <p>Welcome to Student Management System</p>
+        </div>
+        <div class="profile">Admin 👤</div>
+    </header>
+
+    <section id="dashboard" class="stats">
+
+        <div class="stat-card">
+            <h3>Total Students</h3>
+            <h2 id="totalStudents">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Departments</h3>
+            <h2 id="totalDepartments">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Courses</h3>
+            <h2 id="totalCourses">0</h2>
+        </div>
+
+    </section>
+
+    <section id="addStudent" class="form-section">
+        <h2 id="formTitle">Add New Student</h2>
+
+        <form id="studentForm">
+
+            <input type="hidden" id="editIndex">
+
+            <div class="form-grid">
+                <div>
+                    <label>Student Name</label>
+                    <input type="text" id="name"
+                           placeholder="Enter student name" required>
+                </div>
+
+                <div>
+                    <label>Register Number</label>
+                    <input type="text" id="regNo"
+                           placeholder="Enter register number" required>
+                </div>
+
+                <div>
+                    <label>Department</label>
+                    <select id="department" required>
+                        <option value="">Select Department</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Commerce">Commerce</option>
+                        <option value="Mathematics">Mathematics</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Course</label>
+                    <select id="course" required>
+                        <option value="">Select Course</option>
+                        <option value="MSc CS">MSc CS</option>
+                        <option value="MCA">MCA</option>
+                        <option value="BCA">BCA</option>
+                        <option value="BSc IT">BSc IT</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input type="email" id="email"
+                           placeholder="Enter email" required>
+                </div>
+
+                <div>
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone"
+                           placeholder="Enter phone number"
+                           pattern="[0-9]{10}" required>
+                </div>
+            </div>
+
+            <button type="submit" id="submitBtn">Add Student</button>
+            <button type="button" id="cancelBtn"
+                    class="cancel-btn" hidden>Cancel Edit</button>
+
+        </form>
+    </section>
+
+    <section id="students" class="table-section">
+
+        <h2>Student Details</h2>
+
+        <div class="search-area">
+            <input type="text" id="search"
+                   placeholder="Search student name or register number...">
+
+            <select id="filterDepartment">
+                <option value="">All Departments</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Commerce">Commerce</option>
+                <option value="Mathematics">Mathematics</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Register No</th>
+                        <th>Department</th>
+                        <th>Course</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentList">
+                </tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage">No students found.</p>
+
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Project</h2>
+        <p>
+            Student Management Dashboard is a frontend web application
+            used to manage student details easily.
+        </p>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
